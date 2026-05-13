@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Textile Technology Career Roadmaps | RVS College of Engineering</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Technical career roadmaps for undergraduate students in Textile Technology at RVS College of Engineering.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #8B5CF6;
+            --primary-dark: #4C1D95;
+            --primary-light: #A78BFA;
+            --secondary-gray: #6b7280;
+            --light-gray: #f9fafb;
+            --border-color: #e5e7eb;
+            --sidebar-width: 280px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #F3E8FF 0%, #E9D5FF 100%);
+            color: var(--primary-dark);
+            line-height: 1.6;
+        }
+
+        .hamburger-menu {
+            display: none;
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 1000;
+            background: var(--primary-blue);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .hamburger-menu:hover {
+            background: #6d28d9;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, #F3E8FF 0%, #E9D5FF 100%);
+            color: var(--primary-dark);
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-lg);
+            position: fixed;
+            z-index: 999;
+            height: 100vh;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .college-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .logo-placeholder {
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            padding: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .college-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-fallback {
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .college-info h2 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--primary-dark);
+        }
+
+        .college-info .department {
+            font-size: 11px;
+            color: var(--primary-blue);
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .sidebar-header {
+            padding: 0 20px 20px;
+        }
+
+        .sidebar-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sidebar-subtitle {
+            font-size: 11px;
+            color: var(--secondary-gray);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .sidebar-content {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .sidebar-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 28px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--secondary-gray);
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+
+        .role {
+            padding: 14px 16px;
+            margin-bottom: 8px;
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-dark);
+        }
+
+        .role:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: rgba(139, 92, 246, 0.2);
+            transform: translateX(4px);
+        }
+
+        .role.active {
+            background: rgba(139, 92, 246, 0.15);
+            border-color: var(--primary-light);
+            color: var(--primary-blue);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            background: rgba(139, 92, 246, 0.15);
+            color: var(--primary-blue);
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .main {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            margin-left: var(--sidebar-width);
+            transition: margin-left 0.3s ease;
+        }
+
+        .main-header {
+            margin-bottom: 40px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .main h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--primary-dark);
+            line-height: 1.2;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .main-subtitle {
+            font-size: 18px;
+            color: var(--secondary-gray);
+            max-width: 800px;
+            margin-bottom: 20px;
+        }
+
+        .welcome-box {
+            background: white;
+            padding: 32px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            margin-top: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .welcome-box h3 {
+            font-size: 20px;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            color: var(--primary-blue);
+            font-weight: bold;
+            background: #F3E8FF;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .roadmap-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .role-header {
+            background: linear-gradient(135deg, #6d28d9 0%, #8B5CF6 100%);
+            color: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .role-title {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .role-subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .role-meta {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .meta-label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .meta-value {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .category-section {
+            margin-bottom: 50px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .category-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .category-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .skill-group {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .skill-group:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .skill-group h4 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-group h4::before {
+            content: "•";
+            color: var(--primary-blue);
+            font-size: 24px;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-item {
+            background: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #4b5563;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s ease;
+        }
+
+        .skill-item:hover {
+            background: #F3E8FF;
+            border-color: var(--primary-light);
+            transform: scale(1.05);
+        }
+
+        .prerequisites {
+            background: #F3E8FF;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .prerequisites h4 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .tools-section {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .tool-card {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .tool-card:hover {
+            background: #F3E8FF;
+            border-color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        .tool-name {
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-top: 10px;
+        }
+
+        .tool-category {
+            font-size: 12px;
+            color: var(--secondary-gray);
+            margin-top: 4px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .project-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-5px);
+        }
+
+        .project-card h4 {
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .project-card p {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .project-tag {
+            background: #F3E8FF;
+            color: var(--primary-blue);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .difficulty {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .difficulty.beginner {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .difficulty.intermediate {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .difficulty.advanced {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .resources-section {
+            background: #f9fafb;
+            border-radius: var(--radius);
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .resource-item {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary-blue);
+            transition: var(--transition);
+        }
+
+        .resource-item:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .resource-item h4 {
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .resource-item p {
+            color: var(--secondary-gray);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .resource-type {
+            display: inline-block;
+            padding: 3px 10px;
+            background: #F3E8FF;
+            color: var(--primary-blue);
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .next-steps {
+            background: linear-gradient(135deg, #F3E8FF 0%, #E9D5FF 100%);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin: 40px 0;
+            border: 1px solid #DDD6FE;
+        }
+
+        .next-steps h3 {
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .steps-list {
+            list-style: none;
+        }
+
+        .steps-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #DDD6FE;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .steps-list li:last-child {
+            border-bottom: none;
+        }
+
+        .steps-list li::before {
+            content: "→";
+            color: var(--primary-blue);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .back-button {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            margin-bottom: 30px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-button:hover {
+            opacity: 0.9;
+            transform: translateX(-2px);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-blue);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: #6d28d9;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 1024px) {
+            .hamburger-menu {
+                display: flex;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main {
+                padding: 70px 24px 24px;
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .sidebar {
+                width: 85%;
+                max-width: 300px;
+            }
+
+            .main {
+                padding: 70px 20px 20px;
+            }
+
+            .role-title {
+                font-size: 24px;
+            }
+
+            .role-header {
+                padding: 25px;
+            }
+
+            .skills-grid, .tools-grid, .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logo-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hamburger-menu" id="hamburgerMenu">
+    <i class="fas fa-bars"></i>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="sidebar" id="sidebar">
+    <div class="college-header">
+        <div class="logo-container">
+            <div class="logo-placeholder">
+                <img src="rvs-logo.jpg" 
+                     alt="Textile Technology Logo" 
+                     class="college-logo"
+                     onerror="this.onerror=null; this.style.display='none'; this.parentElement.innerHTML='<span class=\'logo-fallback\'>TXT</span>';">
+            </div>
+            <div class="college-info">
+                <h2>RVS College of Engineering</h2>
+                <div class="department">Department of Textile Technology</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar-header">
+        <h3>Career Roadmaps</h3>
+        <div class="sidebar-subtitle">Technical Learning Paths</div>
+    </div>
+
+    <div class="sidebar-content">
+        <div class="sidebar-section">
+            <h3>Core Textile Engineering</h3>
+            <div class="role" data-role="textile-engineer">
+                <i class="fas fa-tshirt"></i> Textile Engineer
+                <span class="badge">Core</span>
+            </div>
+            <div class="role" data-role="production-manager">
+                <i class="fas fa-industry"></i> Production Manager
+            </div>
+            <div class="role" data-role="quality-assurance">
+                <i class="fas fa-clipboard-check"></i> Quality Assurance Engineer
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Specialized Domains</h3>
+            <div class="role" data-role="fabric-engineer">
+                <i class="fas fa-fill-drip"></i> Fabric Technologist
+            </div>
+            <div class="role" data-role="garment-engineer">
+                <i class="fas fa-vest"></i> Garment Engineer
+            </div>
+            <div class="role" data-role="technical-textile">
+                <i class="fas fa-hard-hat"></i> Technical Textile Engineer
+            </div>
+            <div class="role" data-role="textile-chemist">
+                <i class="fas fa-flask"></i> Textile Chemist
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Emerging & Advanced</h3>
+            <div class="role" data-role="smart-textile">
+                <i class="fas fa-microchip"></i> Smart Textile Engineer
+            </div>
+            <div class="role" data-role="sustainable-textile">
+                <i class="fas fa-leaf"></i> Sustainable Textile Engineer
+            </div>
+            <div class="role" data-role="nonwoven-engineer">
+                <i class="fas fa-layers"></i> Nonwoven Engineer
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Business & Leadership</h3>
+            <div class="role" data-role="merchandiser">
+                <i class="fas fa-chart-line"></i> Textile Merchandiser
+            </div>
+            <div class="role" data-role="supply-chain">
+                <i class="fas fa-truck"></i> Supply Chain Manager
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="main" id="mainContent">
+    <div class="main-header">
+        <h1>Textile Technology <span class="text-gradient">Career Roadmaps</span></h1>
+        <p class="main-subtitle">
+            Comprehensive technical learning paths designed for undergraduate students at RVS College of Engineering.
+        </p>
+    </div>
+
+    <div class="content-wrapper">
+        <p style="margin-bottom: 24px; font-size: 16px; color: #4b5563;">
+            Each roadmap provides detailed technical skills, required courses, tools, and projects aligned with textile engineering curriculum.
+            Developed by the Department of Textile Technology.
+        </p>
+
+        <div class="welcome-box">
+            <h3>How to Use This Portal</h3>
+            <ul class="feature-list">
+                <li><strong>Select a career path</strong> from the sidebar to view detailed roadmap</li>
+                <li><strong>Follow semester-wise progression</strong> from foundational to advanced topics</li>
+                <li><strong>Complete recommended projects</strong> to build practical portfolio</li>
+                <li><strong>Consult with department faculty</strong> for personalized guidance</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<script>
+const roadmaps = {
+    'textile-engineer': {
+        title: "Textile Engineer Roadmap",
+        subtitle: "Complete guide to fiber, yarn, and fabric manufacturing",
+        content: `
+            <div class="roadmap-container">
+                <div class="role-header">
+                    <h1 class="role-title">Textile Engineer Roadmap</h1>
+                    <p class="role-subtitle">Complete guide to fiber, yarn, and fabric manufacturing</p>
+                    <div class="role-meta">
+                        <div class="meta-item"><span class="meta-label">Level:</span><span class="meta-value">Beginner to Intermediate</span></div>
+                        <div class="meta-item"><span class="meta-label">Duration:</span><span class="meta-value">4-6 Semesters</span></div>
+                        <div class="meta-item"><span class="meta-label">Prerequisites:</span><span class="meta-value">Chemistry + Physics</span></div>
+                    </div>
+                </div>
+
+                <div class="prerequisites">
+                    <h4>🎯 Prerequisites</h4>
+                    <div class="skill-items"><span class="skill-item">Basic Chemistry</span><span class="skill-item">Physics Fundamentals</span><span class="skill-item">Mathematics</span><span class="skill-item">Mechanical Aptitude</span></div>
+                </div>
+
+                <div class="category-section">
+                    <div class="category-header"><div class="category-icon">1</div><h2 class="category-title">Semester 1-2: Foundations</h2></div>
+                    <div class="skills-grid">
+                        <div class="skill-group"><h4>Textile Science</h4><div class="skill-items"><span class="skill-item">Fiber Classification</span><span class="skill-item">Natural Fibers (Cotton, Wool, Silk)</span><span class="skill-item">Man-made Fibers</span><span class="skill-item">Fiber Properties</span></div></div>
+                        <div class="skill-group"><h4>Engineering Basics</h4><div class="skill-items"><span class="skill-item">Engineering Drawing</span><span class="skill-item">Mechanics of Materials</span><span class="skill-item">Thermodynamics</span><span class="skill-item">Fluid Mechanics</span></div></div>
+                    </div>
+                </div>
+
+                <div class="tools-section">
+                    <h3>🛠️ Essential Tools & Software</h3>
+                    <div class="tools-grid">
+                        <div class="tool-card"><div style="font-size:24px;">🧵</div><div class="tool-name">Uster Tester</div><div class="tool-category">Yarn Testing</div></div>
+                        <div class="tool-card"><div style="font-size:24px;">📊</div><div class="tool-name">SDL Atlas</div><div class="tool-category">Testing Equipment</div></div>
+                        <div class="tool-card"><div style="font-size:24px;">💻</div><div class="tool-name">AutoCAD</div><div class="tool-category">Design Software</div></div>
+                        <div class="tool-card"><div style="font-size:24px;">🎨</div><div class="tool-name">NedGraphics</div><div class="tool-category">Fabric Design</div></div>
+                        <div class="tool-card"><div style="font-size:24px;">📈</div><div class="tool-name">ERP Systems</div><div class="tool-category">Production Planning</div></div>
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <div class="category-header"><div class="category-icon">2</div><h2 class="category-title">Semester 3-5: Core Textile Engineering</h2></div>
+                    <div class="skills-grid">
+                        <div class="skill-group"><h4>Yarn Manufacturing</h4><div class="skill-items"><span class="skill-item">Blowroom & Carding</span><span class="skill-item">Drawing & Combing</span><span class="skill-item">Ring Spinning</span><span class="skill-item">Rotor Spinning</span></div></div>
+                        <div class="skill-group"><h4>Fabric Manufacturing</h4><div class="skill-items"><span class="skill-item">Weaving Preparatory</span><span class="skill-item">Loom Mechanisms</span><span class="skill-item">Knitting Technology</span><span class="skill-item">Nonwoven Production</span></div></div>
+                        <div class="skill-group"><h4>Textile Testing</h4><div class="skill-items"><span class="skill-item">Fiber Testing</span><span class="skill-item">Yarn Evenness & Strength</span><span class="skill-item">Fabric GSM & Tensile</span><span class="skill-item">Color Fastness</span></div></div>
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <div class="category-header"><div class="category-icon">3</div><h2 class="category-title">Semester 6-8: Advanced Topics</h2></div>
+                    <div class="skills-grid">
+                        <div class="skill-group"><h4>Chemical Processing</h4><div class="skill-items"><span class="skill-item">Pre-treatment Processes</span><span class="skill-item">Dyeing Technology</span><span class="skill-item">Printing Techniques</span><span class="skill-item">Finishing Processes</span></div></div>
+                        <div class="skill-group"><h4>Process Control</h4><div class="skill-items"><span class="skill-item">Automation in Textiles</span><span class="skill-item">Quality Control Systems</span><span class="skill-item">Production Planning</span><span class="skill-item">Lean Manufacturing</span></div></div>
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <div class="category-header"><div class="category-icon">📁</div><h2 class="category-title">Key Projects</h2></div>
+                    <div class="projects-grid">
+                        <div class="project-card"><span class="difficulty beginner">Beginner</span><h4>Yarn Quality Analysis</h4><p>Analyze yarn quality parameters (count, strength, evenness) using Uster testing equipment.</p><div class="project-tags"><span class="project-tag">Yarn Testing</span><span class="project-tag">Quality</span></div></div>
+                        <div class="project-card"><span class="difficulty intermediate">Intermediate</span><h4>Fabric Defect Detection</h4><p>Develop a system to identify common fabric defects using image processing techniques.</p><div class="project-tags"><span class="project-tag">Quality Control</span><span class="project-tag">Image Processing</span></div></div>
+                        <div class="project-card"><span class="difficulty advanced">Advanced</span><h4>Spinning Mill Optimization</h4><p>Optimize spinning mill parameters to improve yarn quality and reduce waste.</p><div class="project-tags"><span class="project-tag">Process Optimization</span><span class="project-tag">Six Sigma</span></div></div>
+                    </div>
+                </div>
+
+                <div class="resources-section">
+                    <h3>📚 Recommended Resources</h3>
+                    <div class="resource-item"><h4>Books</h4><p>"Textile Science" by E.P.G. Gohl, "Handbook of Textile Testing" by J.E. Booth</p><span class="resource-type">Reference</span></div>
+                    <div class="resource-item"><h4>Certifications</h4><p>Textile Engineering Certification (TEC), ISO 9001 Quality Auditor</p><span class="resource-type">Professional</span></div>
+                </div>
+
+                <div class="next-steps">
+                    <h3>🚀 Next Steps</h3>
+                    <ul class="steps-list"><li>Complete internship in textile mill</li><li>Get Six Sigma certification</li><li>Learn automation and Industry 4.0 concepts</li><li>Consider PG Diploma in Textile Engineering</li></ul>
+                </div>
+            </div>
+        `
+    },
+
+    'production-manager': {
+        title: "Production Manager Roadmap",
+        subtitle: "Managing textile manufacturing operations",
+        content: `
+            <div class="roadmap-container">
+                <div class="role-header"><h1 class="role-title">Production Manager Roadmap</h1><p class="role-subtitle">Managing textile manufacturing operations</p></div>
+                <div class="prerequisites"><h4>🎯 Prerequisites</h4><div class="skill-items"><span class="skill-item">Textile Processing Knowledge</span><span class="skill-item">Leadership Skills</span><span class="skill-item">Basic Management</span></div></div>
+                <div class="category-section"><div class="category-header"><div class="category-icon">1</div><h2 class="category-title">Core Skills</h2></div>
+                <div class="skills-grid">
+                    <div class="skill-group"><h4>Production Planning</h4><div class="skill-items"><span class="skill-item">Capacity Planning</span><span class="skill-item">Scheduling</span><span class="skill-item">Inventory Management</span><span class="skill-item">Material Requirement Planning</span></div></div>
+                    <div class="skill-group"><h4>Operations Management</h4><div class="skill-items"><span class="skill-item">Lean Manufacturing</span><span class="skill-item">Total Productive Maintenance</span><span class="skill-item">5S Methodology</span><span class="skill-item">Kaizen</span></div></div>
+                    <div class="skill-group"><h4>Leadership Skills</h4><div class="skill-items"><span class="skill-item">Team Management</span><span class="skill-item">Communication</span><span class="skill-item">Conflict Resolution</span><span class="skill-item">Performance Management</span></div></div>
+                </div></div>
+                <div class="next-steps"><h3>🚀 Next Steps</h3><ul class="steps-list"><li>Get MBA in Operations Management</li><li>Learn ERP software (SAP, Oracle)</li><li>Get Lean Six Sigma Black Belt</li><li>Develop data analytics skills</li></ul></div>
+            </div>
+        `
+    },
+
+    'quality-assurance': {
+        title: "Quality Assurance Engineer Roadmap",
+        subtitle: "Textile quality testing and standards compliance",
+        content: `
+            <div class="roadmap-container">
+                <div class="role-header"><h1 class="role-title">Quality Assurance Engineer Roadmap</h1><p class="role-subtitle">Textile quality testing and standards compliance</p></div>
+                <div class="skills-grid">
+                    <div class="skill-group"><h4>Testing Methods</h4><div class="skill-items"><span class="skill-item">Physical Testing</span><span class="skill-item">Chemical Testing</span><span class="skill-item">Color Fastness Tests</span><span class="skill-item">Flammability Testing</span></div></div>
+                    <div class="skill-group"><h4>Standards</h4><div class="skill-items"><span class="skill-item">ISO Standards</span><span class="skill-item">ASTM Methods</span><span class="skill-item">AATCC Standards</span><span class="skill-item">BS/EN Standards</span></div></div>
+                    <div class="skill-group"><h4>Quality Systems</h4><div class="skill-items"><span class="skill-item">ISO 9001</span><span class="skill-item">Six Sigma</span><span class="skill-item">SPC</span><span class="skill-item">Root Cause Analysis</span></div></div>
+                </div>
+                <div class="resources-section"><h3>📚 Certifications</h3><div class="resource-item"><h4>Quality Certifications</h4><p>ISO 9001 Lead Auditor, Six Sigma Green/Black Belt, ASQ Certified Quality Engineer</p><span class="resource-type">Professional</span></div></div>
+            </div>
+        `
+    },
+
+    'fabric-engineer': {
+        title: "Fabric Technologist Roadmap",
+        subtitle: "Specializing in woven and knit fabric development",
+        content: `
+            <div class="roadmap-container">
+                <div class="role-header"><h1 class="role-title">Fabric Technologist Roadmap</h1><p class="role-subtitle">Specializing in woven and knit fabric development</p></div>
+                <div class="skills-grid">
+                    <div class="skill-group"><h4>Weaving Technology</h4><div class="skill-items"><span class="skill-item">Weave Design</span><span class="skill-item">Loom Settings</span><span class="skill-item">Fabric Structure Analysis</span><span class="skill-item">CAD for Woven Fabrics</span></div></div>
+                    <div class="skill-group"><h4>Knitting Technology</h4><div class="skill-items"><span class="skill-item">Weft & Warp Knitting</span><span class="skill-item">Knitting Machine Settings</span><span class="skill-item">Fabric GSM Calculation</span><span class="skill-item">Knitted Fabric Analysis</span></div></div>
+                    <div class="skill-group"><h4>Fabric Development</h4><div class="skill-items"><span class="skill-item">New Product Development</span><span class="skill-item">Blend Development</span><span class="skill-item">Performance Fabrics</span><span class="skill-item">Quality Specifications</span></div></div>
+                </div>
+            </div>
+        `
+    },
+
+    'garment-engineer': {
+        title: "Garment Engineer Roadmap",
+        subtitle: "Apparel manufacturing and production engineering",
+        content: `
+            <div class="roadmap-container">
+                <div class="role-header"><h1 class="role-title">Garment Engineer Roadmap</h1><p class="role-subtitle">Apparel manufacturing and production engineering</p></div>
+                <div class="skills-grid">
+                    <div class="skill-group"><h4>Apparel Production</h4><div class="skill-items"><span class="skill-item">Pattern Making</span><span class="skill-item">Grading & Marking</span><span class="skill-item">Spreading & Cutting</span><span class="skill-item">Sewing & Assembly</span></div></div>
+                    <div class="skill-group"><h4>Industrial Engineering</h4><div class="skill-items"><span class="skill-item">SAM/SMV Calculation</span><span class="skill-item">Line Balancing</span><span class="skill-item">Work Study</span><span class="skill-item">Production Incentives</span></div></div>
+                    <div class="skill-group"><h4>Software Skills</h4><div class="skill-items"><span class="skill-item">Gerber Accumark</span><span class="skill-item">Lectra Modaris</span><span class="skill-item">Optitex</span><span class="skill-item">Tukatech</span></div></div>
+                </div>
+            </div>
+        `
+    },
+
+    'technical-textile': {
+        title: "Technical Textile Engineer Roadmap",
+        subtitle: "Specialized textiles for industrial applications",
+        content: `
+            <div class="roadmap-container">
+                <div class="role-header"><h1 class="role-title">Technical Textile Engineer Roadmap</h1><p class="role-subtitle">Specialized textiles for industrial applications</p></div>
+                <div class="skills-grid">
+                    <div class="skill-group"><h4>Application Areas</h4><div class="skill-items"><span class="skill-item">Medical Textiles</span><span class="skill-item">Protective Textiles</span><span class="skill-item">Automotive Textiles</span><span class="skill-item">Geotextiles</span></div></div>
+                    <div class="skill-group"><h4>Advanced Materials</h4><div class="skill-items"><span class="skill-item">Aramid Fibers</span><span class="skill-item">Carbon Fibers</span><span class="skill-item">Glass Fibers</span><span class="skill-item">High-performance Polymers</span></div></div>
+                    <div class="skill-group"><h4>Specialized Processing</h4><div class="skill-items"><span class="skill-item">Coating & Laminating</span><span class="skill-item">Nonwoven Technologies</span><span class="skill-item">Composite Manufacturing</span><span class="skill-item">3D Textile Structures</span></div></div>
+                </div>
+            </div>
+        `
+    },
+
+    'textile-chemist': {
+        title: "Textile Chemist Roadmap",
+        subtitle: "Chemical processing and coloration of textiles",
+        content: `
+            <div class="roadmap-container">
+                <div class="role-header"><h1 class="role-title">Textile Chemist Roadmap</h1><p class="role-subtitle">Chemical processing and coloration of textiles</p></div>
+                <div class="skills-grid">
+                    <div class="skill-group"><h4>Wet Processing</h4><div class="skill-items"><span class="skill-item">Desizing & Scouring</span><span class="skill-item">Bleaching</span><span class="skill-item">Mercerizing</span><span class="skill-item">Enzyme Processing</span></div></div>
+                    <div class="skill-group"><h4>Coloration</h4><div class="skill-items"><span class="skill-item">Dyeing Theory</span><span class="skill-item">Reactive & Disperse Dyes</span><span class="skill-item">Digital Printing</span><span class="skill-item">Color Matching</span></div></div>
+                    <div class="skill-group"><h4>Finishing</h4><div class="skill-items"><span class="skill-item">Mechanical Finishing</span><span class="skill-item">Chemical Finishing</span><span class="skill-item">Functional Finishes</span><span class="skill-item">Sustainable Processing</span></div></div>
+                </div>
+            </div>
+        `
+    },
+
+    'smart-textile': {
+        title: "Smart Textile Engineer Roadmap",
+        subtitle: "Electronic textiles and wearable technology",
+        content: `
+            <div class="roadmap-container">
+                <div class="role-header"><h1 class="role-title">Smart Textile Engineer Roadmap</h1><p class="role-subtitle">Electronic textiles and wearable technology</p></div>
+                <div class="skills-grid">
+                    <div class="skill-group"><h4>Smart Materials</h4><div class="skill-items"><span class="skill-item">Conductive Fibers</span><span class="skill-item">Phase Change Materials</span><span class="skill-item">Shape Memory Polymers</span><span class="skill-item">Thermochromic Dyes</span></div></div>
+                    <div class="skill-group"><h4>E-Textiles</h4><div class="skill-items"><span class="skill-item">Flexible Circuits</span><span class="skill-item">Textile Sensors</span><span class="skill-item">Wearable Electronics</span><span class="skill-item">Energy Harvesting Textiles</span></div></div>
+                    <div class="skill-group"><h4>Applications</h4><div class="skill-items"><span class="skill-item">Smart Clothing</span><span class="skill-item">Healthcare Monitoring</span><span class="skill-item">Sports Performance</span><span class="skill-item">Military Applications</span></div></div>
+                </div>
+            </div>
+        `
+    },
+
+    'sustainable-textile': {
+        title: "Sustainable Textile Engineer Roadmap",
+        subtitle: "Eco-friendly fibers and green processing",
+        content: `
+            <div class="roadmap-container">
+                <div class="role-header"><h1 class="role-title">Sustainable Textile Engineer Roadmap</h1><p class="role-subtitle">Eco-friendly fibers and green processing</p></div>
+                <div class="skills-grid">
+                    <div class="skill-group"><h4>Sustainable Fibers</h4><div class="skill-items"><span class="skill-item">Organic Cotton</span><span class="skill-item">Bamboo & Hemp</span><span class="skill-item">Recycled Polyester</span><span class="skill-item">Lyocell & Modal</span></div></div>
+                    <div class="skill-group"><h4>Green Processing</h4><div class="skill-items"><span class="skill-item">Waterless Dyeing</span><span class="skill-item">Zero Discharge</span><span class="skill-item">Natural Dyes</span><span class="skill-item">Enzyme Processing</span></div></div>
+                    <div class="skill-group"><h4>Circular Economy</h4><div class="skill-items"><span class="skill-item">Textile Recycling</span><span class="skill-item">Upcycling</span><span class="skill-item">Life Cycle Assessment</span><span class="skill-item">Eco-labeling</span></div></div>
+                </div>
+            </div>
+        `
+    },
+
+    'nonwoven-engineer': {
+        title: "Nonwoven Engineer Roadmap",
+        subtitle: "Engineered fabrics and nonwoven manufacturing",
+        content: `
+            <div class="roadmap-container">
+                <div class="role-header"><h1 class="role-title">Nonwoven Engineer Roadmap</h1><p class="role-subtitle">Engineered fabrics and nonwoven manufacturing</p></div>
+                <div class="skills-grid">
+                    <div class="skill-group"><h4>Manufacturing Processes</h4><div class="skill-items"><span class="skill-item">Drylaid & Airlaid</span><span class="skill-item">Spunbond & Meltblown</span><span class="skill-item">Needlepunch</span><span class="skill-item">Hydroentanglement</span></div></div>
+                    <div class="skill-group"><h4>Bonding Methods</h4><div class="skill-items"><span class="skill-item">Thermal Bonding</span><span class="skill-item">Chemical Bonding</span><span class="skill-item">Mechanical Bonding</span><span class="skill-item">Ultrasonic Bonding</span></div></div>
+                    <div class="skill-group"><h4>Applications</h4><div class="skill-items"><span class="skill-item">Hygiene Products</span><span class="skill-item">Medical Nonwovens</span><span class="skill-item">Filtration Media</span><span class="skill-item">Agriculture Textiles</span></div></div>
+                </div>
+            </div>
+        `
+    },
+
+    'merchandiser': {
+        title: "Textile Merchandiser Roadmap",
+        subtitle: "Buying, selling, and product development in textiles",
+        content: `
+            <div class="roadmap-container">
+                <div class="role-header"><h1 class="role-title">Textile Merchandiser Roadmap</h1><p class="role-subtitle">Buying, selling, and product development in textiles</p></div>
+                <div class="skills-grid">
+                    <div class="skill-group"><h4>Merchandising Skills</h4><div class="skill-items"><span class="skill-item">Costing & Pricing</span><span class="skill-item">Order Management</span><span class="skill-item">Vendor Negotiation</span><span class="skill-item">Sample Development</span></div></div>
+                    <div class="skill-group"><h4>Business Skills</h4><div class="skill-items"><span class="skill-item">Market Research</span><span class="skill-item">Trend Forecasting</span><span class="skill-item">Customer Relations</span><span class="skill-item">Supply Chain Coordination</span></div></div>
+                    <div class="skill-group"><h4>Technical Knowledge</h4><div class="skill-items"><span class="skill-item">Quality Standards</span><span class="skill-item">Testing Requirements</span><span class="skill-item">Compliance & Audits</span><span class="skill-item">Shipping Documentation</span></div></div>
+                </div>
+            </div>
+        `
+    },
+
+    'supply-chain': {
+        title: "Supply Chain Manager Roadmap",
+        subtitle: "End-to-end textile supply chain management",
+        content: `
+            <div class="roadmap-container">
+                <div class="role-header"><h1 class="role-title">Supply Chain Manager Roadmap</h1><p class="role-subtitle">End-to-end textile supply chain management</p></div>
+                <div class="skills-grid">
+                    <div class="skill-group"><h4>Supply Chain Operations</h4><div class="skill-items"><span class="skill-item">Procurement</span><span class="skill-item">Logistics</span><span class="skill-item">Warehousing</span><span class="skill-item">Distribution</span></div></div>
+                    <div class="skill-group"><h4>Inventory Management</h4><div class="skill-items"><span class="skill-item">ABC Analysis</span><span class="skill-item">Safety Stock</span><span class="skill-item">Reorder Point</span><span class="skill-item">Vendor Managed Inventory</span></div></div>
+                    <div class="skill-group"><h4>Technology</h4><div class="skill-items"><span class="skill-item">ERP Systems</span><span class="skill-item">RFID Tracking</span><span class="skill-item">Supply Chain Analytics</span><span class="skill-item">Blockchain in Textiles</span></div></div>
+                </div>
+            </div>
+        `
+    }
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+    const hamburgerMenu = document.getElementById('hamburgerMenu');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const mainContent = document.getElementById('mainContent');
+    const backToTop = document.getElementById('backToTop');
+    
+    hamburgerMenu.addEventListener('click', () => {
+        sidebar.classList.toggle('active');
+        sidebarOverlay.classList.toggle('active');
+    });
+    
+    sidebarOverlay.addEventListener('click', () => {
+        sidebar.classList.remove('active');
+        sidebarOverlay.classList.remove('active');
+    });
+    
+    window.addEventListener('scroll', () => {
+        backToTop.classList.toggle('visible', window.scrollY > 300);
+    });
+    
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    
+    document.querySelectorAll('.role').forEach(role => {
+        role.addEventListener('click', function() {
+            const roleId = this.getAttribute('data-role');
+            const roadmap = roadmaps[roleId];
+            if (!roadmap) return;
+            
+            document.querySelectorAll('.role').forEach(r => r.classList.remove('active'));
+            this.classList.add('active');
+            
+            if (window.innerWidth <= 1024) {
+                sidebar.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+            }
+            
+            mainContent.innerHTML = `
+                <button class="back-button" id="backButton"><i class="fas fa-arrow-left"></i> Back to All Roadmaps</button>
+                ${roadmap.content}
+            `;
+            
+            document.getElementById('backButton').addEventListener('click', () => {
+                location.reload();
+            });
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+});
+</script>
+</body>
+</html>
